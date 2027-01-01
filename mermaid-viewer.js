@@ -63,21 +63,23 @@
      * the config page omits a field.  The resolved config is merged on top of
      * these values, so the config page only needs to specify overrides.
      *
-     * startOnLoad: false  - we drive rendering ourselves via mermaid.render();
-     *                       letting Mermaid scan the page would double-render.
+     * startOnLoad: false      - we drive rendering ourselves via mermaid.render();
+     *                           letting Mermaid scan the page would double-render.
      * securityLevel: 'strict' - the safe default.  In Mermaid 13 it limits link
      *                           schemes and blocks JavaScript click callbacks;
      *                           'loose' enables the callbacks, so do not relax
      *                           it without reviewing who can edit diagrams.
-     * htmlLabels (not a default) - a separate switch for HTML in labels.  Off
-     *                           because it puts author-written HTML into the
-     *                           page, whatever securityLevel is set to.
+     * htmlLabels: false       - renders labels as native SVG text (which still
+     *                           supports basic tags like <b>, <i>, <u>, and <br>)
+     *                           instead of HTML inside <foreignObject>. Off by
+     *                           default in v13 (and requires the optional HTML
+     *                           labels plugin to enable); avoids HTML injection
+     *                           and SVG export issues.
      */
     const MERMAID_DEFAULTS = {
         startOnLoad:   false,
-        handDrawn:     true,
-        theme:         'default',
         securityLevel: 'strict',
+        htmlLabels:    false,
     };
 
     /**
